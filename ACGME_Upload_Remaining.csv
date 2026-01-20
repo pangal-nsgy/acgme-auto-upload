@@ -1,0 +1,24 @@
+Case_ID,Case_Date,Case_Year,Role,Site,Attending,Patient_Type,Procedure,CPT_Code,Category
+2507210001,7/21/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Prolo,Pediatric,Myelomeningocele repair,63704,Pediatric: Spinal
+2507210002,7/21/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Prolo,Pediatric,R frontal VAD,61210,Pediatric: CSF Diversion
+2507210003,7/21/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Prolo,Pediatric,R frontal VAD,61210,Pediatric: CSF Diversion
+2508070001,8/7/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Phillips,Pediatric,R VNS,64568,Cranial: Epilepsy
+2509230001,9/23/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Mahaney,Pediatric,Redo Tethered Cord,63200,Pediatric: Spinal
+2509260001,9/26/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Mahaney,Pediatric,Redo Tethered Cord,63200,Pediatric: Spinal
+2506240001,6/24/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Mahaney,Pediatric,Replacement IPG x2 (VNS and DBS),61885,Peripheral Device Management
+2506240002,6/24/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Mahaney,Pediatric,Replacement IPG x2 (VNS and DBS),61885,Peripheral Device Management
+2509080002,9/8/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Maher,Pediatric,Resection of Scalp Lesion,61500,Pediatric: Cranial Tumor
+2508140001,8/14/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,GKS,Pediatric,Retrosigmoid crani L pontine cav mal resection,61305,Pediatric: Cranial Trauma/Other
+2508070002,8/7/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Phillips,Pediatric,sEEG,61760,Cranial: Epilepsy
+2508120001,8/12/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Phillips,Pediatric,sEEG,61760,Cranial: Epilepsy
+2509190001,9/19/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Phillips,Pediatric,sEEG placement Left,61760,Cranial: Epilepsy
+2508050001,8/5/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Mahaney,Pediatric,sEEG Bilateral,61760,Cranial: Epilepsy
+2508050002,8/5/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Mahaney,Pediatric,sEEG Left,61760,Cranial: Epilepsy
+2506230001,6/23/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Prolo,Pediatric,Shunt revision,62180,Pediatric: CSF Diversion
+2506230002,6/23/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Prolo,Pediatric,Shunt revision,62180,Pediatric: CSF Diversion
+2507220001,7/22/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Mahaney,Pediatric,Suturectomies open,61558,Pediatric: Cranial Trauma/Other
+2507220002,7/22/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Mahaney,Pediatric,Suturectomies open,61558,Pediatric: Cranial Trauma/Other
+2507270001,7/27/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Maher,Pediatric,Suturectomies for Lambdoid craniosynostosis,61550,Pediatric: Cranial Trauma/Other
+2507020001,7/2/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Maher,Pediatric,Suturectomy for Sagittal Craniosynostosis,61550,Pediatric: Cranial Trauma/Other
+2507020002,7/2/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Maher,Pediatric,Suturectomy for Sagittal Craniosynostosis,61550,Pediatric: Cranial Trauma/Other
+2507230001,7/23/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Maher,Pediatric,Suturectomy for Sagittal Craniosynostosis Endoscopic,61550,Pediatric: Cranial Trauma/Other

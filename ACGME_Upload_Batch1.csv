@@ -1,0 +1,6 @@
+Case_ID,Case_Date,Case_Year,Role,Site,Attending,Patient_Type,Procedure,CPT_Code,Category
+2509080001,9/8/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Maher,Pediatric,Coccygeal Pit Resection,11770,Non-Tracked Codes
+2508220001,8/22/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Phillips,Pediatric,Craniectomy for excision of scalp lesion. Left,61500,Pediatric: Cranial Tumor
+2510080002,10/8/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Prolo,Pediatric,IPG Placement,61885,Peripheral Device Management
+2509020001,9/2/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Mahaney,Pediatric,IPG Replacement,61885,Peripheral Device Management
+2506270001,6/27/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Phillips,Pediatric,L temporal sEEG,61760,Cranial: Epilepsy

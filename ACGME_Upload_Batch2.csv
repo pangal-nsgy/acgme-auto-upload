@@ -1,0 +1,6 @@
+Case_ID,Case_Date,Case_Year,Role,Site,Attending,Patient_Type,Procedure,CPT_Code,Category
+2506270002,6/27/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Phillips,Pediatric,L temporal sEEG,61760,Cranial: Epilepsy
+2506270003,6/27/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Mahaney,Pediatric,Left frontal LITT for tuberous sclerosis,61736,Cranial: Epilepsy
+2509090001,9/9/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Mahaney,Pediatric,Lumbar Drain Placement,62272,Spinal
+2507290001,7/29/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Wilson,Pediatric,Median and Ulnar nerve transfer,64910,Peripheral Nerve
+2506270004,6/27/2025,3,Lead Resident Surgeon,Lucile Salter Packard Children's Hospital at Stanford,Maher,Pediatric,Myelomeningocele repair,63704,Pediatric: Spinal
