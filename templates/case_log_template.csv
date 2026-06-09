@@ -1,0 +1,3 @@
+CaseID,Date,Procedure,Laterality,Attending,Site,PatientType,Role,CaseYear,CPT_Code,ACGME_Category,NeedsReview,Uploaded,Notes
+2603130001,03/13/2026,L5-S1 Laminectomy,,Lee,Stanford Health Care,Adult,Lead Resident Surgeon,3,63047,Spinal (Lumbar discectomy),No,,
+2603020001,03/02/2026,Craniotomy for sphenoid wing meningioma,Right,Singh,Stanford Health Care,Adult,Lead Resident Surgeon,3,61512,Cranial: Tumor,No,,

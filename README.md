@@ -1,234 +1,117 @@
-# ACGME Case Log Auto-Upload
+# ACGME Case Log Auto-Upload 🏥
 
-Automated upload of surgical case logs to ACGME using Claude Code with Chrome browser integration.
+**Log your surgical cases into ACGME without doing the tedious form-filling yourself.**
 
-## What This Does
+You bring your cases in *any* form — a screenshot, a photo of a list, a CSV, an Excel export,
+even just a typed list. Claude figures out the CPT codes and ACGME categories, saves you a
+clean file, and walks you through uploading everything in batches through your browser.
 
-Takes a CSV/Excel file of surgical cases and automatically:
-1. Maps procedures to appropriate CPT codes (with pediatric designations where available)
-2. Generates unique Case IDs
-3. Fills out the ACGME web form via Chrome automation
-4. Submits each case
+Built by a Stanford neurosurgery resident, for co-residents. No coding required.
 
-## Prerequisites
+---
 
-- **Claude Code** with `--chrome` flag
-- **Google Chrome** with "Allow JavaScript from Apple Events" enabled
-  - Chrome menu → View → Developer → Allow JavaScript from Apple Events
-- **ACGME account** access (must be logged in)
+## What you need (one-time setup, ~5 min)
 
-## Quick Start
+1. **[Claude Code](https://claude.com/claude-code)** installed (the CLI, or the desktop/VS Code app).
+2. **Google Chrome** + the **Claude for Chrome** browser extension (lets Claude drive web
+   pages for you). Claude will help you turn this on.
+3. An **ACGME account** you can log into (you'll do the login yourself — Claude never sees
+   your password).
+
+That's it. You do **not** need to know how to code, write CSVs, or look up CPT codes.
+
+---
+
+## How to use it (the whole thing)
 
 ```bash
-# Navigate to this directory
-cd /path/to/acgme-auto-upload
+# 1. Get this repo onto your machine
+git clone https://github.com/pangal-nsgy/acgme-auto-upload.git
+cd acgme-auto-upload
 
-# Start Claude Code with Chrome integration
-claude --chrome
-
-# Then tell Claude:
-# "Read the README.md and help me upload cases from [your-file.csv] to ACGME"
+# 2. Open Claude Code here
+claude
 ```
 
-## Input CSV Format
+Then just tell Claude:
 
-Your source CSV should have these columns (names are flexible):
+> **"Help me upload my cases to ACGME."**
 
-| Column | Required | Description |
-|--------|----------|-------------|
-| Date | Yes | Case date (M/DD/YYYY or MM/DD/YY) |
-| Procedure | Yes | Procedure name/description |
-| Attending | Yes | Attending physician last name |
-| Site | No | Hospital site (if not specified, will be asked) |
-| Uploaded? | No | Leave blank for cases to upload, "x" for already uploaded |
-| Category | No | Helps with CPT mapping (Epilepsy, Tumor, Hydrocephalus, etc.) |
-| Notes | No | Optional comments |
+Claude reads its built-in instructions (`CLAUDE.md`) and takes it from there. It will:
 
-## ACGME Form Fields
+1. **Ask what form your cases are in** — drop in a screenshot, a CSV, an Excel file, or paste
+   a list.
+2. **Read and organize them** into a clean table.
+3. **Map each procedure to a CPT code** + ACGME category (flagging anything it's unsure about
+   so you can confirm — this is your training record, so accuracy matters).
+4. **Show you the mapped cases** to review and fix before anything is uploaded.
+5. **Save a clean CSV** you get to keep (stored locally, never uploaded to GitHub).
+6. **Walk you through connecting Chrome** and logging into ACGME.
+7. **Upload your cases in batches**, filling out the form for each one and checking that your
+   case count went up.
 
-Each case requires:
+You stay in control the whole way — Claude shows you the first case before submitting and
+asks before doing anything it can't undo.
 
-| Field | How It's Set |
-|-------|--------------|
-| Case ID | Auto-generated: YYMMDDXXXX (date + sequence) |
-| Case Date | From CSV Date column |
-| Case Year | Set based on your PGY year (e.g., 3) |
-| Role | Usually "Lead Resident Surgeon" |
-| Site | From CSV or specified (dropdown) |
-| Attending | From CSV (dropdown, searchable) |
-| Patient Type | Adult or Pediatric (Packard = Pediatric) |
-| CPT Code | Mapped from procedure description |
+---
 
-## CPT Code Mappings
+## Bring your cases however you have them
 
-### Epilepsy
-| Procedure | CPT Code | Category |
-|-----------|----------|----------|
-| sEEG (stereo EEG) | 61760 | Cranial: Epilepsy |
-| VNS (vagus nerve stimulator) | 64568 | Cranial: Epilepsy |
-| DBS | 61863 | Cranial: Functional |
-| LITT | 61736 | Cranial: Epilepsy |
-| IPG Placement/Replacement | 61885 | Peripheral Device Management |
-| Craniotomy for FCD/tuber resection | 61510 | Cranial: Epilepsy |
-| Hemispherotomy | 61542 | Cranial: Epilepsy |
+| You have… | Do this |
+|---|---|
+| 📸 A screenshot or photo of your case list | Drag the image into the chat |
+| 📊 A CSV or Excel file | Tell Claude the file name (put it in this folder) |
+| 📄 A Google Sheet | File → Download → CSV, then point Claude at it |
+| ✍️ Just a list in your head / a text note | Paste it or describe the cases |
+| 🆕 Nothing organized yet | Fill in `templates/case_log_template.csv` |
 
-### Hydrocephalus
-| Procedure | CPT Code | Category |
-|-----------|----------|----------|
-| VPS (new shunt) | 62223 | Pediatric: CSF Diversion |
-| Shunt revision | 62180 | Pediatric: CSF Diversion |
-| EVD placement | 61210 | Pediatric: CSF Diversion |
-| VAD (ventricular access device) | 61210 | Pediatric: CSF Diversion |
-| Ommaya reservoir | 61210 | Pediatric: CSF Diversion |
+Messy is fine. Mixed sources are fine. Claude sorts it out.
 
-### Spine / Tethered Cord
-| Procedure | CPT Code | Category |
-|-----------|----------|----------|
-| Tethered cord release (TCR) | 63200 | Pediatric: Spinal |
-| Myelomeningocele repair | 63704 | Pediatric: Spinal |
-| Chiari decompression | 61343 | Pediatric: Spinal |
-| Laminectomy/Laminoplasty | 63045 | Spinal |
+---
 
-### Craniosynostosis
-| Procedure | CPT Code | Category |
-|-----------|----------|----------|
-| Suturectomy (endoscopic) | 61550 | Pediatric: Cranial Trauma/Other |
-| Suturectomy (open) | 61558 | Pediatric: Cranial Trauma/Other |
-| FOA (fronto-orbital advancement) | 61556 | Pediatric: Cranial Trauma/Other |
+## Your data stays private 🔒
 
-### Tumor
-| Procedure | CPT Code | Category |
-|-----------|----------|----------|
-| Craniotomy for tumor | 61510 | Pediatric: Cranial Tumor |
-| Craniectomy for skull lesion | 61500 | Pediatric: Cranial Tumor |
-| EEA (endoscopic endonasal) | 62165 | Cranial: Tumor Sellar |
-| Biopsy (stereotactic) | 61750 | Cranial: Tumor |
+- Your real cases are saved in the **`my_cases/`** folder, which is **gitignored** — it never
+  gets committed or pushed to GitHub.
+- Screenshots and photos are gitignored too.
+- ACGME logs are meant to be **de-identified** (date, procedure, attending, CPT — no patient
+  names or MRNs). If your input has patient identifiers, Claude leaves them out of the saved
+  file.
 
-### Vascular
-| Procedure | CPT Code | Category |
-|-----------|----------|----------|
-| Craniotomy for AVM/cavernoma | 61684 | Cranial: Vascular |
-| EC-IC bypass | 61711 | Cranial: Vascular |
-| Retrosigmoid craniotomy | 61305 | Pediatric: Cranial Trauma/Other |
+---
 
-### Peripheral Nerve
-| Procedure | CPT Code | Category |
-|-----------|----------|----------|
-| Nerve transfer | 64910 | Peripheral Nerve |
-| Nerve repair | 64856 | Peripheral Nerve |
+## What's in this repo
 
-### Other
-| Procedure | CPT Code | Category |
-|-----------|----------|----------|
-| Muscle biopsy | 20200 | Non-Tracked |
-| Scalp lesion excision | 61500 | Pediatric: Cranial Tumor |
-| Lumbar drain | 62272 | Spinal |
-| Lumbar puncture | 62270 | Lumbar Puncture |
+| File / folder | What it is |
+|---|---|
+| `CLAUDE.md` | The instructions Claude reads to run the whole workflow (the "brain") |
+| `CPT_MAPPING.md` | Reference: procedure → CPT code → ACGME category |
+| `templates/case_log_template.csv` | The clean format, with example rows |
+| `examples/` | Worked examples: a messy input and the mapped result |
+| `my_cases/` | (gitignored) Where *your* mapped case files get saved |
 
-## Stanford Sites
+---
 
-| Site Name | Patient Type |
-|-----------|--------------|
-| Lucile Salter Packard Children's Hospital at Stanford | Pediatric |
-| Stanford Health Care | Adult |
-| Veterans Affairs Palo Alto Health Care System | Adult |
-| Kaiser Permanente Medical Center (Redwood City) | Adult |
-| Santa Clara Valley Medical Center | Adult |
+## For residents at other programs
 
-## Workflow Details
+This was built around Stanford's sites and a neurosurgery case mix, but it works anywhere —
+just have Claude swap in **your institution's site list** (in `CPT_MAPPING.md`) and your
+specialty's procedures. The CPT mapping is a living reference: every time Claude confirms a
+new code with you, it appends it so the next person has it.
 
-### Step 1: Prepare CSV
-Export your case log to CSV. Mark already-uploaded cases with "x" in the Uploaded column.
-
-### Step 2: Start Claude Code
-```bash
-claude --chrome
-```
-
-### Step 3: Enable Chrome JavaScript
-In Chrome: View → Developer → Allow JavaScript from Apple Events
-
-### Step 4: Log into ACGME
-Navigate to https://apps.acgme.org/ads/CaseLogs/ and log in.
-
-### Step 5: Run Upload
-Tell Claude to read your CSV and upload cases. Example prompt:
-
-```
-Read Peds_Cases.csv and upload all cases where the Uploaded column is blank
-to the ACGME site. Use Lucile Packard as the site, Lead Resident Surgeon
-as the role, Case Year 3, and find the appropriate CPT codes with peds
-designation where available.
-```
-
-### Step 6: Verify
-Check the ACGME site to confirm case count increased.
-
-## Permissions Setup
-
-Add to `.claude/settings.local.json`:
-```json
-{
-  "permissions": {
-    "allow": [
-      "Bash",
-      "Edit",
-      "Write"
-    ]
-  }
-}
-```
-
-## Chrome Automation Details
-
-The automation uses AppleScript to execute JavaScript in Chrome:
-- Finds form fields by ID/class
-- Sets dropdown values and triggers change events
-- Searches for CPT codes and clicks Add
-- Clicks Submit button
-- Waits for page to reset before next case
-
-Key form field IDs:
-- `ResidentRoles` - Role dropdown
-- `Institutions` - Site dropdown
-- `Attendings` - Attending dropdown (select2)
-- `PatientTypes` - Patient type dropdown
-- `CodeDescription` - CPT code search field
-- `ProcedureYear` - Case year dropdown
+---
 
 ## Troubleshooting
 
-**"JavaScript from Apple Events" error**
-→ Enable in Chrome: View → Developer → Allow JavaScript from Apple Events
+| Problem | Fix |
+|---|---|
+| Claude says it can't control the browser | Make sure the Claude for Chrome extension is installed/enabled, then restart Claude Code. |
+| An attending isn't found in the dropdown | Spelling must match ACGME exactly (e.g. "Maher" not "Mahar"). Claude will show you the options. |
+| A CPT code isn't found | Claude will search ACGME's list with you and remember the right one. |
+| The form won't submit | A required field (red asterisk) is empty — Claude will find it. |
+| You got logged out of ACGME | Log back in; Claude resumes from where it left off (tracked by the `Uploaded` column). |
 
-**Attending not found**
-→ Check spelling matches ACGME dropdown exactly (e.g., "Maher" not "Mahar")
+---
 
-**CPT code not found**
-→ Search ACGME manually to find correct code, update this README
-
-**Form not submitting**
-→ Check all required fields are filled (look for red asterisks)
-
-**Session expired**
-→ Log back into ACGME, the automation will continue
-
-## Files in This Project
-
-| File | Description |
-|------|-------------|
-| `Peds_Cases.csv` | Original source data |
-| `Peds_Cases_Final.csv` | Updated with UPLOADED markers |
-| `ACGME_Upload_Batch1.csv` | First batch with CPT codes |
-| `ACGME_Upload_Batch2.csv` | Second batch with CPT codes |
-| `ACGME_Upload_Remaining.csv` | All remaining cases with CPT codes |
-
-## Session History
-
-**January 2026 Upload:**
-- Starting count: 288 cases
-- Final count: 322 cases
-- Total uploaded: 34 cases
-- Site: Lucile Salter Packard Children's Hospital
-- Role: Lead Resident Surgeon
-- Case Year: 3
+*Questions or a procedure that needs a new CPT mapping? Open an issue or just tell Claude —
+it'll update the reference.*

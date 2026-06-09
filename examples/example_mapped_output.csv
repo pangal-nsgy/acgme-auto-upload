@@ -1,0 +1,5 @@
+CaseID,Date,Procedure,Laterality,Attending,Site,PatientType,Role,CaseYear,CPT_Code,ACGME_Category,NeedsReview,Uploaded,Notes
+2510080001,10/08/2025,Biceps Biopsy,Left,Prolo,Lucile Salter Packard Children's Hospital at Stanford,Pediatric,Lead Resident Surgeon,3,20200,Non-Tracked,No,,Muscle biopsy - likely does not count toward graduation
+2507210001,07/21/2025,Myelomeningocele repair,,Prolo,Lucile Salter Packard Children's Hospital at Stanford,Pediatric,Lead Resident Surgeon,3,63704,Pediatric: Spinal,No,,
+2507210002,07/21/2025,R frontal VAD,Right,Prolo,Lucile Salter Packard Children's Hospital at Stanford,Pediatric,Lead Resident Surgeon,3,61210,Pediatric: CSF Diversion,No,,Ventricular access device
+2508140001,08/14/2025,VPS new shunt,,Grant,Lucile Salter Packard Children's Hospital at Stanford,Pediatric,Lead Resident Surgeon,3,62223,Pediatric: CSF Diversion,No,,

@@ -1,0 +1,18 @@
+# Personal case data — never commit. Each resident's own cases stay local.
+my_cases/*
+!my_cases/.gitkeep
+*_mapped.csv
+*.local.csv
+
+# Screenshots / photos of case lists (may contain PHI)
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.heic
+*.pdf
+
+# OS / editor cruft
+.DS_Store
+~$*
+*.xlsx#
